@@ -41,8 +41,10 @@ a {
 }
 
 .logo-img {
-    width: 180px;
-    height: 65px;
+    width: auto;
+    height: auto;
+    max-height: 54px;
+    max-width: 200px;
     object-fit: contain;
     display: block;
 }
@@ -75,20 +77,28 @@ a {
   left: 0;
   width: 0;
   height: 2px;
-  background: #111;
+  background: #2563eb;
   transition: 0.2s;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #1d4ed8;
 }
 .nav-link:hover:after,
 .nav-link.active:after {
   width: 100%;
 }
 .nav-contact {
-  background: #111;
+  background: #2563eb;
   color: #fff;
-  padding: 18px 27px;
+  padding: 14px 24px;
   border-radius: 7px;
   font-weight: 600;
   font-size: 15px;
+  transition: 0.2s;
+}
+.nav-contact:hover {
+  background: #1d4ed8;
 }
 .menu-btn {
   display: none;
@@ -100,7 +110,7 @@ a {
   min-height: 585px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #f5f5f5;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
 }
 .hero-left {
   padding: 65px 5vw 40px max(calc((100vw - 1240px) / 2 + 8px), 7vw);
@@ -148,8 +158,8 @@ h1 {
   flex-wrap: wrap;
 }
 .btn {
-  height: 59px;
-  padding: 0 30px;
+  height: 54px;
+  padding: 0 28px;
   border-radius: 7px;
   display: inline-flex;
   align-items: center;
@@ -158,22 +168,23 @@ h1 {
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
-  border: 1.5px solid #111;
+  border: 1.5px solid #2563eb;
 }
 .btn-black {
-  background: #111;
+  background: #2563eb;
   color: #fff;
 }
 .btn-black:hover {
-  background: #333;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
   transform: translateY(-2px);
 }
 .btn-outline {
   background: transparent;
-  color: #111;
+  color: #1d4ed8;
 }
 .btn-outline:hover {
-  background: #111;
+  background: #2563eb;
   color: #fff;
 }
 .slider-controls {
@@ -185,15 +196,18 @@ h1 {
 .arrow {
   width: 48px;
   height: 48px;
-  border: 1px solid #222;
+  border: 1px solid #bfdbfe;
   border-radius: 50%;
   background: #fff;
+  color: #1e3a8a;
   font-size: 31px;
   line-height: 1;
   cursor: pointer;
+  transition: 0.2s;
 }
 .arrow:hover {
-  background: #111;
+  background: #2563eb;
+  border-color: #2563eb;
   color: #fff;
 }
 .dots {
@@ -204,24 +218,37 @@ h1 {
 .dot {
   width: 11px;
   height: 11px;
-  border: 2px solid #111;
+  border: 2px solid #2563eb;
   border-radius: 50%;
   padding: 0;
   background: transparent;
   cursor: pointer;
+  transition: 0.2s;
 }
 .dot.active {
   width: 29px;
   border-radius: 20px;
-  background: #111;
+  background: #2563eb;
 }
 .hero-right {
-  background: #d6d6d6;
+  background: #dbeafe;
   min-height: 585px;
   display: grid;
   place-items: center;
   position: relative;
   overflow: hidden;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.hero-image.active {
+  opacity: 1;
 }
 .device {
   width: 60%;
@@ -798,5 +825,200 @@ h1 {
   }
   .footer-brand p {
     font-size: 14px;
+  }
+}
+
+
+/* Blue & White Theme Enhancements + New Sections */
+.eyebrow {
+  color: #2563eb;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+}
+
+.about-art {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+}
+
+.services {
+  background: #f8fafc;
+}
+
+.service-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.08);
+}
+
+.service-card .line-icon {
+  color: #2563eb;
+}
+
+.experience {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+}
+
+.experience .eyebrow {
+  color: #93c5fd;
+}
+
+.categories {
+  background: #f8fafc;
+}
+
+.products {
+  background: #fff;
+}
+
+.why-us {
+  background: #eff6ff;
+}
+
+.category-grid,
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.category-card,
+.product-card,
+.why-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.category-card:hover,
+.product-card:hover,
+.why-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.08);
+}
+
+.category-badge,
+.product-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.why-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: #2563eb;
+  line-height: 1;
+}
+
+.category-card h3,
+.product-card h3,
+.why-card h3 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  color: #0f172a;
+}
+
+.category-card p,
+.product-card p,
+.why-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.category-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.category-link:hover {
+  color: #1d4ed8;
+}
+
+.product-btn {
+  margin-top: auto;
+  height: 46px;
+  font-size: 13px;
+}
+
+.info-icon {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.whatsapp {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.whatsapp:hover {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.footer {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.footer-logo-img {
+  width: auto;
+  height: auto;
+  max-height: 52px;
+  max-width: 190px;
+  object-fit: contain;
+  background: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+@media (max-width: 980px) {
+  .category-grid,
+  .product-grid,
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .logo-img {
+    max-height: 44px;
+  }
+  .category-grid,
+  .product-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
   }
 }

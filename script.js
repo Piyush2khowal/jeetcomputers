@@ -1,4 +1,5 @@
 const slides = [...document.querySelectorAll(".hero-slide")];
+const heroImages = [...document.querySelectorAll(".hero-image")];
 const dots = [...document.querySelectorAll(".dot")];
 const heroRight = document.querySelector(".hero-right");
 let active = 0;
@@ -7,6 +8,7 @@ let timer;
 function showSlide(index) {
   active = (index + slides.length) % slides.length;
   slides.forEach((slide, i) => slide.classList.toggle("active", i === active));
+  heroImages.forEach((img, i) => img.classList.toggle("active", i === active));
   dots.forEach((dot, i) => dot.classList.toggle("active", i === active));
   heroRight.classList.remove("slide-1", "slide-2", "slide-3");
   heroRight.classList.add(`slide-${active + 1}`);
