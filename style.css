@@ -2,21 +2,23 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 82px;
+  scroll-behavior: auto;
+  scroll-padding-top: 96px;
+  overflow-x: hidden;
 }
 body {
   margin: 0;
   color: #111;
   background: #fff;
   font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
 }
 a {
   color: inherit;
   text-decoration: none;
 }
 .header {
-  height: 76px;
+  height: 96px;
   background: #fff;
   border-bottom: 1px solid #e6e6e6;
   position: sticky;
@@ -43,8 +45,8 @@ a {
 .logo-img {
     width: auto;
     height: auto;
-    max-height: 54px;
-    max-width: 200px;
+    max-height: 80px;
+    max-width: 185px;
     object-fit: contain;
     display: block;
 }
@@ -87,6 +89,9 @@ a {
 .nav-link:hover:after,
 .nav-link.active:after {
   width: 100%;
+}
+.nav-contact-mobile {
+  display: none;
 }
 .nav-contact {
   background: #2563eb;
@@ -649,7 +654,10 @@ h1 {
   .logo {
     font-size: 16px;
   }
-  .nav-contact {
+  .nav-contact-mobile {
+  display: none;
+}
+.nav-contact {
     padding: 15px 18px;
   }
   .hero-left {
@@ -686,7 +694,10 @@ h1 {
     display: block;
     margin-left: auto;
   }
-  .nav-contact {
+  .nav-contact-mobile {
+  display: none;
+}
+.nav-contact {
     display: none;
   }
   .nav {
@@ -1059,6 +1070,9 @@ h1, h2, h3, h4 {
   object-fit: contain;
 }
 
+.nav-contact-mobile {
+  display: none;
+}
 .nav-contact {
   background: #16a34a;
   color: var(--white);
@@ -1172,13 +1186,35 @@ h1, h2, h3, h4 {
 
 @media (max-width: 640px) {
   .header {
-    height: 74px;
+    height: 72px;
   }
   .logo-img {
-    max-height: 52px;
-    max-width: 190px;
+    max-height: 48px;
+    max-width: 150px;
   }
   .about-img {
     min-height: 240px;
+    width: 100%;
+    object-fit: cover;
+  }
+  .hero-right {
+    min-height: 260px;
+  }
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .footer-main {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-logo-img {
+    margin: 0 auto;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
   }
 }
